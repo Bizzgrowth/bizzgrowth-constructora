@@ -1,0 +1,348 @@
+<app-cabecera-pagina
+  [titulo]="'PANEL.PRESUPUESTOS_OBRA' | translate"
+  descripcion="Graba lo que viste en la visita y recibe el presupuesto armado con tu lista de precios."
+>
+  <button matButton="filled" type="button" data-nuevo-presupuesto (click)="nuevo()" [disabled]="!!trabajando()">
+    <span class="accion"><app-icono nombre="mas" [tamanoIcono]="18" /> Nuevo presupuesto</span>
+  </button>
+</app-cabecera-pagina>
+
+<div class="presupuestos">
+  <!-- Lista lateral: los presupuestos recientes. -->
+  <aside class="crm-tarjeta recientes" aria-label="Presupuestos recientes">
+    <h2 class="recientes__titulo">Recientes</h2>
+    @if (cargandoLista()) {
+      <app-cargando-marca />
+    } @else if (errorLista() && lista().length === 0) {
+      <div class="recientes__aviso">
+        <p>No pudimos cargar los presupuestos.</p>
+        <button matButton type="button" (click)="cargarLista()">Reintentar</button>
+      </div>
+    } @else if (lista().length === 0) {
+      <p class="recientes__aviso">Todavía no hay presupuestos. El primero aparece aquí al generarlo.</p>
+    } @else {
+      <ul class="recientes__lista">
+        @for (p of lista(); track p.id) {
+          <li>
+            <button
+              type="button"
+              class="reciente"
+              [class.reciente--activo]="actual()?.id === p.id"
+              [attr.aria-current]="actual()?.id === p.id ? 'true' : null"
+              (click)="abrir(p)"
+            >
+              <span class="reciente__fila">
+                <span class="reciente__folio crm-cifra">{{ p.folio }}</span>
+                <app-badge-estado [tonoBadge]="tono(p)" [etiqueta]="estado(p)" />
+              </span>
+              <span class="reciente__cliente">{{ p.clienteNombre || 'Cliente sin nombre' }}</span>
+              <span class="reciente__fila reciente__fila--pie">
+                <span class="reciente__obra">{{ p.obra || fecha(p.creadoEn) }}</span>
+                <span class="reciente__total crm-cifra">{{ dinero(p.total) }}</span>
+              </span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </aside>
+
+  <section class="area" aria-live="polite">
+    @if (error()) {
+      <p class="aviso-error" role="alert" data-error-presupuesto>
+        <app-icono nombre="alerta" [tamanoIcono]="18" />
+        <span>{{ error() }}</span>
+      </p>
+    }
+
+    @if (trabajando(); as trabajo) {
+      <!-- Progreso: la IA tarda entre 20 y 60 segundos; se dice qué está haciendo. -->
+      <div class="crm-tarjeta progreso" role="status" data-progreso>
+        <mat-spinner diameter="28" />
+        <div class="progreso__texto">
+          <p class="progreso__titulo">
+            {{ trabajo === 'aprobar' ? 'Aprobando el presupuesto' : trabajo === 'generar' ? 'Generando el borrador' : 'Actualizando el presupuesto' }}
+          </p>
+          <ol class="progreso__pasos">
+            @for (texto of pasos(); track $index) {
+              <li [class.hecho]="$index < paso()" [class.actual]="$index === paso()">
+                @if ($index < paso()) {
+                  <app-icono nombre="exito" [tamanoIcono]="16" />
+                } @else {
+                  <span class="progreso__punto" aria-hidden="true"></span>
+                }
+                {{ texto }}
+              </li>
+            }
+          </ol>
+          <p class="progreso__nota">Suele tardar menos de un minuto. No cierres esta página.</p>
+        </div>
+      </div>
+    }
+
+    @if (actual(); as p) {
+      <!-- Hoja del presupuesto -->
+      <article class="crm-tarjeta hoja" data-hoja>
+        <header class="hoja__cabecera">
+          <div>
+            <p class="hoja__folio crm-cifra">Presupuesto {{ p.folio }}</p>
+            <h2 class="hoja__obra">{{ p.obra || 'Obra sin nombre' }}</h2>
+            <p class="hoja__cliente">{{ p.clienteNombre || 'Cliente sin nombre' }} · {{ fecha(p.creadoEn) }}@if (p.fotos) { · {{ p.fotos }} {{ p.fotos === 1 ? 'foto' : 'fotos' }} }</p>
+          </div>
+          <app-badge-estado [tonoBadge]="tono(p)" [etiqueta]="estado(p)" />
+        </header>
+
+        @if (p.estado === 'aprobado') {
+          <div class="aprobado" data-aprobado>
+            <app-icono nombre="exito" [tamanoIcono]="22" />
+            <div class="aprobado__texto">
+              <p class="aprobado__titulo">Aprobado{{ p.aprobadoEn ? ' el ' + fecha(p.aprobadoEn) : '' }}</p>
+              <p>
+                Folio <strong class="crm-cifra">{{ p.folio }}</strong>
+                @if (p.ordenNumero) {
+                  · <a routerLink="/panel/ordenes" class="enlace crm-cifra">Orden N.º {{ p.ordenNumero }}</a>
+                }
+              </p>
+            </div>
+            <button matButton="outlined" type="button" data-ver-pdf (click)="verPdf(p)">
+              <span class="accion"><app-icono nombre="descargar" [tamanoIcono]="18" /> Ver PDF</span>
+            </button>
+          </div>
+        }
+
+        @if (p.preguntas.length && p.estado === 'borrador') {
+          <!-- Lo que la IA necesita saber para cerrar el presupuesto. -->
+          <div class="preguntas" data-preguntas>
+            <h3 class="preguntas__titulo">
+              <app-icono nombre="informacion" [tamanoIcono]="18" />
+              Falta información para cerrar el presupuesto
+            </h3>
+            <ul class="preguntas__lista">
+              @for (pregunta of p.preguntas; track $index) {
+                <li>{{ pregunta }}</li>
+              }
+            </ul>
+            <div class="campo">
+              <label class="campo__etiqueta" for="respuesta-ia">Tu respuesta</label>
+              <div class="campo__caja campo__caja--area">
+                <textarea
+                  id="respuesta-ia"
+                  class="campo__control"
+                  rows="3"
+                  placeholder="Por ejemplo: la cocina mide 3,20 por 2,40 y el cliente quiere granito"
+                  [ngModel]="texto()"
+                  (ngModelChange)="texto.set($event)"
+                  [disabled]="!!trabajando()"
+                ></textarea>
+              </div>
+            </div>
+            <ng-container *ngTemplateOutlet="adjuntos" />
+            <div class="acciones">
+              <button matButton="filled" type="button" data-enviar-respuesta (click)="responder()" [disabled]="!hayEntrada() || !!trabajando() || grabando()">
+                Enviar respuesta
+              </button>
+            </div>
+          </div>
+        }
+
+        @if (capitulos().length === 0) {
+          <p class="hoja__vacia">Este presupuesto aún no tiene partidas. Responde las preguntas para que la IA pueda armarlas.</p>
+        } @else {
+          <div class="tabla-desplazable">
+            <table class="partidas crm-cifra">
+              <thead>
+                <tr>
+                  <th scope="col">Código</th>
+                  <th scope="col">Descripción</th>
+                  <th scope="col" class="num">Cantidad</th>
+                  <th scope="col" class="num">P. unitario</th>
+                  <th scope="col" class="num">Subtotal</th>
+                </tr>
+              </thead>
+              @for (capitulo of capitulos(); track capitulo.nombre) {
+                <tbody>
+                  <tr class="partidas__capitulo">
+                    <th scope="colgroup" colspan="4">{{ capitulo.nombre }}</th>
+                    <td class="num">{{ dinero(capitulo.subtotal) }}</td>
+                  </tr>
+                  @for (partida of capitulo.partidas; track $index) {
+                    <tr>
+                      <td class="partidas__codigo">{{ partida.codigo }}</td>
+                      <td class="partidas__descripcion">{{ partida.descripcion }}</td>
+                      <td class="num">{{ cantidad(partida.cantidad) }} <span class="partidas__unidad">{{ partida.unidad }}</span></td>
+                      <td class="num">{{ dinero(partida.precioUnitario) }}</td>
+                      <td class="num">{{ dinero(partida.subtotal) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              }
+            </table>
+          </div>
+
+          <dl class="totales crm-cifra" data-totales>
+            <div class="totales__fila"><dt>Subtotal</dt><dd>{{ dinero(p.subtotal) }}</dd></div>
+            <div class="totales__fila"><dt>IVA {{ p.ivaPct }} %</dt><dd>{{ dinero(p.iva) }}</dd></div>
+            <div class="totales__fila totales__fila--total"><dt>Total</dt><dd>{{ dinero(p.total) }}</dd></div>
+          </dl>
+        }
+
+        @if (p.supuestos.length) {
+          <div class="bloque">
+            <h3 class="bloque__titulo">Supuestos</h3>
+            <ul class="bloque__lista">
+              @for (supuesto of p.supuestos; track $index) {
+                <li>{{ supuesto }}</li>
+              }
+            </ul>
+          </div>
+        }
+
+        @if (p.transcripcion) {
+          <details class="transcripcion">
+            <summary>Transcripción de la nota de voz</summary>
+            <p>{{ p.transcripcion }}</p>
+          </details>
+        }
+
+        @if (p.estado === 'borrador') {
+          <footer class="hoja__pie">
+            <p class="hoja__pie-nota">Al aprobar se crea la orden en el CRM y el PDF para el cliente.</p>
+            <button matButton="filled" type="button" data-aprobar (click)="aprobar()" [disabled]="!!trabajando() || p.partidas.length === 0">
+              <span class="accion"><app-icono nombre="confirmar" [tamanoIcono]="18" /> Aprobar</span>
+            </button>
+          </footer>
+        }
+      </article>
+    } @else if (trabajando() !== 'generar') {
+      <!-- Nuevo presupuesto -->
+      <form class="crm-tarjeta nuevo" novalidate (submit)="$event.preventDefault(); generar()" data-nuevo>
+        <h2 class="nuevo__titulo">Nuevo presupuesto</h2>
+
+        <div class="nuevo__rejilla">
+          <div class="campo">
+            <label class="campo__etiqueta" for="presupuesto-cliente">Cliente</label>
+            <div class="campo__caja">
+              <app-icono class="campo__icono" nombre="buscar" [tamanoIcono]="18" />
+              <input
+                id="presupuesto-cliente"
+                class="campo__control"
+                name="busqueda"
+                [ngModel]="busqueda()"
+                (ngModelChange)="alEscribir($event)"
+                [matAutocomplete]="listado"
+                placeholder="Nombre o celular"
+                autocomplete="off"
+              />
+            </div>
+            <mat-autocomplete #listado="matAutocomplete">
+              @for (c of resultados(); track c.id) {
+                <mat-option [value]="nombre(c)" (onSelectionChange)="elegir(c)">
+                  <span class="opcion">
+                    <span>{{ nombre(c) }}</span>
+                    <span class="opcion__dato crm-cifra">{{ telefono(c.telefono) }}</span>
+                  </span>
+                </mat-option>
+              }
+            </mat-autocomplete>
+            <p class="campo__pista">
+              {{ cliente() ? 'Cliente del CRM.' : 'Escribe al menos dos letras. Si no está en el CRM, se usa el nombre que escribas.' }}
+            </p>
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="presupuesto-obra">Obra</label>
+            <div class="campo__caja">
+              <input
+                id="presupuesto-obra"
+                class="campo__control"
+                name="obra"
+                maxlength="120"
+                placeholder="Por ejemplo: Remodelación de cocina, casa Cumbayá"
+                [ngModel]="obra()"
+                (ngModelChange)="obra.set($event)"
+              />
+            </div>
+          </div>
+        </div>
+
+        <ng-container *ngTemplateOutlet="adjuntos" />
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="presupuesto-texto">Notas escritas <span class="opcional">(opcional)</span></label>
+          <div class="campo__caja campo__caja--area">
+            <textarea
+              id="presupuesto-texto"
+              class="campo__control"
+              name="texto"
+              rows="4"
+              placeholder="Medidas, materiales que pidió el cliente, lo que hay que demoler…"
+              [ngModel]="texto()"
+              (ngModelChange)="texto.set($event)"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <p class="acciones__nota">Necesitas una nota de voz, fotos o texto.</p>
+          <button matButton="filled" type="submit" data-generar [disabled]="!puedeGenerar()">Generar borrador</button>
+        </div>
+      </form>
+    }
+  </section>
+</div>
+
+<!-- Nota de voz y fotos: lo mismo al empezar y al responder las preguntas. -->
+<ng-template #adjuntos>
+  <div class="adjuntos">
+    <div class="adjunto" data-nota-voz>
+      <p class="adjunto__titulo">Nota de voz</p>
+      @if (grabando()) {
+        <div class="grabando" role="status">
+          <span class="grabando__punto" aria-hidden="true"></span>
+          <span class="crm-cifra">Grabando {{ duracion(segundos()) }}</span>
+          <button matButton="filled" type="button" (click)="detener()">
+            <span class="accion"><app-icono nombre="detener" [tamanoIcono]="18" /> Detener</span>
+          </button>
+        </div>
+      } @else if (audioUrl(); as url) {
+        <div class="audio">
+          <audio [src]="url" controls></audio>
+          <button matButton type="button" (click)="quitarAudio()" [disabled]="!!trabajando()">Quitar</button>
+        </div>
+      } @else {
+        <div class="adjunto__botones">
+          <button matButton="outlined" type="button" (click)="grabar()" [disabled]="!!trabajando()" data-grabar>
+            <span class="accion"><app-icono nombre="microfono" [tamanoIcono]="18" /> Grabar</span>
+          </button>
+          <label class="boton-archivo">
+            <input type="file" accept="audio/*" (change)="subirAudio($event)" [disabled]="!!trabajando()" />
+            <app-icono nombre="subir" [tamanoIcono]="18" /> Subir audio
+          </label>
+        </div>
+      }
+      @if (sinMicrofono()) {
+        <p class="adjunto__aviso">No pudimos usar el micrófono. Revisa el permiso del navegador o sube el audio grabado en el celular.</p>
+      }
+    </div>
+
+    <div class="adjunto" data-fotos>
+      <p class="adjunto__titulo">Fotos <span class="opcional">{{ fotos().length }} de {{ fotosMaximas }}</span></p>
+      <div class="fotos">
+        @for (foto of fotos(); track foto.url; let i = $index) {
+          <figure class="foto">
+            <img [src]="foto.url" [alt]="'Foto ' + (i + 1)" />
+            <button type="button" class="foto__quitar" (click)="quitarFoto(i)" [attr.aria-label]="'Quitar la foto ' + (i + 1)" [disabled]="!!trabajando()">
+              <app-icono nombre="cerrar" [tamanoIcono]="14" />
+            </button>
+          </figure>
+        }
+        @if (fotos().length < fotosMaximas) {
+          <label class="boton-archivo">
+            <input type="file" accept="image/*" multiple (change)="subirFotos($event)" [disabled]="!!trabajando()" />
+            <app-icono nombre="camara" [tamanoIcono]="18" /> Adjuntar fotos
+          </label>
+        }
+      </div>
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,89 @@
+:host { display: block; }
+$grafito: #1c1917;
+$naranja: #ea580c;
+$ambar: #f59e0b;
+$gris: #78716c;
+$borde: #e7e5e4;
+$titulo: 'Archivo', sans-serif;
+
+.obra { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.portada {
+  border-radius: 16px;
+  overflow: hidden;
+  background: $grafito center / cover no-repeat;
+  min-height: 300px;
+  display: flex;
+}
+.portada__velo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem 2.25rem;
+  color: #fafaf9;
+  background: linear-gradient(180deg, rgba(28, 25, 23, 0.1) 0%, rgba(28, 25, 23, 0.55) 45%, rgba(28, 25, 23, 0.92) 100%);
+}
+.portada__familia { margin: 0; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fdba74; }
+.portada__nombre { margin: 0.25rem 0; font-family: $titulo; font-size: 2rem; font-weight: 800; }
+.portada__datos { margin: 0 0 1rem; color: #d6d3d1; }
+.portada__avance { margin: 0; font-family: $titulo; font-size: 3rem; font-weight: 800; line-height: 1.05; }
+.portada__avance span { font-size: 1.5rem; font-weight: 700; color: #fdba74; }
+.portada__plan { margin: 0.4rem 0 0; color: #d6d3d1; font-size: 0.9375rem; }
+
+.cuerpo { display: flex; flex-direction: column; gap: 1.5rem; }
+.bloque { background: #fff; border: 1px solid $borde; border-radius: 16px; padding: 1.5rem; }
+.bloque__cabeza { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.bloque__cabeza h2 { margin: 0; font-family: $titulo; font-size: 1.25rem; font-weight: 800; color: $grafito; }
+.bloque__meta { color: $gris; font-size: 0.875rem; }
+
+.relato { margin: 0 0 1.25rem; font-size: 1.0625rem; line-height: 1.6; color: $grafito; }
+
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+button[class$='__foto'] { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; display: block; }
+button[class$='__foto'] img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.galeria__foto { aspect-ratio: 4 / 3; }
+
+.datos-hoy { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0; }
+.datos-hoy div { background: #faf7f2; border-radius: 12px; padding: 0.875rem 1rem; }
+.datos-hoy dt { font-size: 0.8125rem; color: $gris; font-weight: 600; }
+.datos-hoy dd { margin: 0.25rem 0 0; font-weight: 600; color: $grafito; }
+.datos-hoy dd.falta { color: #c2410c; }
+
+.alerta { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem; border-radius: 12px; background: #fff7ed; }
+.alerta + .alerta { margin-top: 0.75rem; }
+.alerta__foto { flex: 0 0 160px; height: 120px; }
+.alerta__titulo { display: flex; align-items: center; gap: 0.4rem; margin: 0; font-family: $titulo; font-size: 1.0625rem; font-weight: 800; color: #c2410c; }
+.alerta__detalle { margin: 0.35rem 0; color: $grafito; }
+.alerta__meta { margin: 0; color: $gris; font-size: 0.875rem; }
+
+.pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.paso { display: grid; grid-template-columns: 2.25rem 1fr auto 96px; gap: 1rem; align-items: center; padding: 0.75rem 0; border-top: 1px solid $borde; }
+.paso:first-child { border-top: 0; }
+.paso__numero { width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-family: $titulo; background: #f5f5f4; color: $gris; }
+.paso__nombre { margin: 0; font-weight: 700; color: $grafito; }
+.paso__fechas { margin: 0.15rem 0 0; color: $gris; font-size: 0.875rem; }
+.paso__motivo { margin: 0.3rem 0 0; color: #c2410c; font-weight: 600; font-size: 0.875rem; }
+.paso__estado { font-size: 0.8125rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 999px; background: #f5f5f4; color: $gris; }
+.paso__foto { grid-column: 4; width: 96px; height: 64px; }
+.paso--terminada .paso__numero { background: $grafito; color: #fafaf9; }
+.paso--terminada .paso__estado { background: #e7e5e4; color: $grafito; }
+.paso--en_curso .paso__numero { background: $naranja; color: #fff; }
+.paso--en_curso .paso__estado { background: #ffedd5; color: #c2410c; }
+.paso--atrasada .paso__numero { background: #dc2626; color: #fff; }
+.paso--atrasada .paso__estado { background: #fee2e2; color: #b91c1c; }
+.paso--pendiente .paso__nombre { color: $gris; }
+
+.muro { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.parte { display: flex; gap: 0.875rem; background: #faf7f2; border-radius: 12px; padding: 0.75rem; }
+.parte__foto { flex: 0 0 132px; height: 100px; }
+.parte__texto p { margin: 0; color: $grafito; line-height: 1.45; font-size: 0.9375rem; }
+.parte__texto .parte__fecha { font-family: $titulo; font-weight: 800; margin-bottom: 0.25rem; }
+
+.enlaces { margin: 0; color: $gris; font-size: 0.875rem; text-align: right; }
+.enlaces a { color: $gris; }
+
+.visor { position: fixed; inset: 0; z-index: 1000; background: rgba(28, 25, 23, 0.88); display: grid; place-items: center; cursor: zoom-out; padding: 2rem; }
+.visor img { max-width: 100%; max-height: 100%; border-radius: 12px; }
+
+.aviso { color: $gris; padding: 2rem 0; }

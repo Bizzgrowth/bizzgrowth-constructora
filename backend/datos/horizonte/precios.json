@@ -1,0 +1,378 @@
+[
+  {
+    "codigo": "G01",
+    "descripcion": "Protección de áreas, acarreo de materiales y herramienta menor",
+    "unidad": "lote",
+    "categoria": "Preliminares",
+    "material": 15,
+    "mano_obra": 35
+  },
+  {
+    "codigo": "G02",
+    "descripcion": "Demolición de piso cerámico existente (incluye picado de mortero)",
+    "unidad": "m²",
+    "categoria": "Preliminares",
+    "material": 0,
+    "mano_obra": 6.5
+  },
+  {
+    "codigo": "G03",
+    "descripcion": "Demolición de azulejo o cerámica de muro",
+    "unidad": "m²",
+    "categoria": "Preliminares",
+    "material": 0,
+    "mano_obra": 5.5
+  },
+  {
+    "codigo": "G04",
+    "descripcion": "Desalojo de escombros en volqueta (viaje de hasta 4 m³)",
+    "unidad": "viaje",
+    "categoria": "Preliminares",
+    "material": 60,
+    "mano_obra": 25
+  },
+  {
+    "codigo": "G05",
+    "descripcion": "Retiro de mueble o mesón existente",
+    "unidad": "ml",
+    "categoria": "Preliminares",
+    "material": 0,
+    "mano_obra": 8
+  },
+  {
+    "codigo": "G06",
+    "descripcion": "Limpieza final de obra",
+    "unidad": "lote",
+    "categoria": "Preliminares",
+    "material": 10,
+    "mano_obra": 30
+  },
+  {
+    "codigo": "A01",
+    "descripcion": "Nivelación de piso con mortero, espesor 3 cm",
+    "unidad": "m²",
+    "categoria": "Albañilería",
+    "material": 6.5,
+    "mano_obra": 5
+  },
+  {
+    "codigo": "A02",
+    "descripcion": "Enlucido o reparación de muros (revoque)",
+    "unidad": "m²",
+    "categoria": "Albañilería",
+    "material": 4,
+    "mano_obra": 6
+  },
+  {
+    "codigo": "A03",
+    "descripcion": "Impermeabilización de piso de ducha con membrana líquida",
+    "unidad": "m²",
+    "categoria": "Albañilería",
+    "material": 9,
+    "mano_obra": 5
+  },
+  {
+    "codigo": "P01",
+    "descripcion": "Suministro de porcelanato 60x60 gama media (incluye 10 % de desperdicio)",
+    "unidad": "m²",
+    "categoria": "Pisos y revestimientos",
+    "material": 24,
+    "mano_obra": 0
+  },
+  {
+    "codigo": "P02",
+    "descripcion": "Colocación de porcelanato en piso (incluye pegamento y emporado)",
+    "unidad": "m²",
+    "categoria": "Pisos y revestimientos",
+    "material": 5,
+    "mano_obra": 9
+  },
+  {
+    "codigo": "P03",
+    "descripcion": "Suministro de cerámica de muro 30x60 gama media (incluye 10 % de desperdicio)",
+    "unidad": "m²",
+    "categoria": "Pisos y revestimientos",
+    "material": 16,
+    "mano_obra": 0
+  },
+  {
+    "codigo": "P04",
+    "descripcion": "Colocación de cerámica en muro (incluye pegamento y emporado)",
+    "unidad": "m²",
+    "categoria": "Pisos y revestimientos",
+    "material": 4.5,
+    "mano_obra": 10
+  },
+  {
+    "codigo": "P05",
+    "descripcion": "Barredera o rodapié de porcelanato",
+    "unidad": "ml",
+    "categoria": "Pisos y revestimientos",
+    "material": 3,
+    "mano_obra": 3
+  },
+  {
+    "codigo": "P06",
+    "descripcion": "Esquinero o perfil de aluminio para cerámica",
+    "unidad": "ml",
+    "categoria": "Pisos y revestimientos",
+    "material": 2.5,
+    "mano_obra": 1.5
+  },
+  {
+    "codigo": "P07",
+    "descripcion": "Suministro de porcelanato 60x60 gama económica (incluye 10 % de desperdicio)",
+    "unidad": "m²",
+    "categoria": "Pisos y revestimientos",
+    "material": 15,
+    "mano_obra": 0
+  },
+  {
+    "codigo": "H01",
+    "descripcion": "Punto de agua fría PVC 1/2\"",
+    "unidad": "punto",
+    "categoria": "Instalaciones hidrosanitarias",
+    "material": 12,
+    "mano_obra": 18
+  },
+  {
+    "codigo": "H02",
+    "descripcion": "Punto de agua caliente PPR 1/2\"",
+    "unidad": "punto",
+    "categoria": "Instalaciones hidrosanitarias",
+    "material": 16,
+    "mano_obra": 22
+  },
+  {
+    "codigo": "H03",
+    "descripcion": "Punto de desagüe PVC 2\" (lavamanos o ducha)",
+    "unidad": "punto",
+    "categoria": "Instalaciones hidrosanitarias",
+    "material": 10,
+    "mano_obra": 20
+  },
+  {
+    "codigo": "H04",
+    "descripcion": "Punto de desagüe PVC 4\" (inodoro)",
+    "unidad": "punto",
+    "categoria": "Instalaciones hidrosanitarias",
+    "material": 14,
+    "mano_obra": 22
+  },
+  {
+    "codigo": "H05",
+    "descripcion": "Instalación hidráulica nueva de ducha (mezcladora empotrada y tubería fría/caliente)",
+    "unidad": "lote",
+    "categoria": "Instalaciones hidrosanitarias",
+    "material": 45,
+    "mano_obra": 60
+  },
+  {
+    "codigo": "H06",
+    "descripcion": "Rejilla de piso o sumidero de ducha en acero inoxidable",
+    "unidad": "pza",
+    "categoria": "Instalaciones hidrosanitarias",
+    "material": 14,
+    "mano_obra": 8
+  },
+  {
+    "codigo": "S01",
+    "descripcion": "Suministro de inodoro (WC) de una pieza gama media",
+    "unidad": "pza",
+    "categoria": "Sanitarios y grifería",
+    "material": 185,
+    "mano_obra": 0
+  },
+  {
+    "codigo": "S02",
+    "descripcion": "Instalación de inodoro (incluye anillo de cera, llave de paso y manguera)",
+    "unidad": "pza",
+    "categoria": "Sanitarios y grifería",
+    "material": 12,
+    "mano_obra": 30
+  },
+  {
+    "codigo": "S03",
+    "descripcion": "Suministro de lavamanos con pedestal gama media",
+    "unidad": "pza",
+    "categoria": "Sanitarios y grifería",
+    "material": 95,
+    "mano_obra": 0
+  },
+  {
+    "codigo": "S04",
+    "descripcion": "Instalación de lavamanos (incluye sifón y conexiones)",
+    "unidad": "pza",
+    "categoria": "Sanitarios y grifería",
+    "material": 10,
+    "mano_obra": 25
+  },
+  {
+    "codigo": "S05",
+    "descripcion": "Suministro de mueble de baño con lavamanos de 60 cm",
+    "unidad": "pza",
+    "categoria": "Sanitarios y grifería",
+    "material": 210,
+    "mano_obra": 0
+  },
+  {
+    "codigo": "S06",
+    "descripcion": "Suministro de regadera (ducha) monomando con mezcladora",
+    "unidad": "pza",
+    "categoria": "Sanitarios y grifería",
+    "material": 120,
+    "mano_obra": 0
+  },
+  {
+    "codigo": "S07",
+    "descripcion": "Instalación de regadera (ducha)",
+    "unidad": "pza",
+    "categoria": "Sanitarios y grifería",
+    "material": 6,
+    "mano_obra": 25
+  },
+  {
+    "codigo": "S08",
+    "descripcion": "Suministro de grifería monomando para lavamanos",
+    "unidad": "pza",
+    "categoria": "Sanitarios y grifería",
+    "material": 55,
+    "mano_obra": 0
+  },
+  {
+    "codigo": "S09",
+    "descripcion": "Instalación de grifería de lavamanos o fregadero",
+    "unidad": "pza",
+    "categoria": "Sanitarios y grifería",
+    "material": 3,
+    "mano_obra": 12
+  },
+  {
+    "codigo": "S10",
+    "descripcion": "Juego de accesorios de baño (toallero, papelera, jabonera) instalado",
+    "unidad": "juego",
+    "categoria": "Sanitarios y grifería",
+    "material": 45,
+    "mano_obra": 15
+  },
+  {
+    "codigo": "S11",
+    "descripcion": "Espejo de 60x80 cm instalado",
+    "unidad": "pza",
+    "categoria": "Sanitarios y grifería",
+    "material": 50,
+    "mano_obra": 10
+  },
+  {
+    "codigo": "S12",
+    "descripcion": "Mampara de vidrio templado 8 mm para ducha",
+    "unidad": "m²",
+    "categoria": "Sanitarios y grifería",
+    "material": 95,
+    "mano_obra": 25
+  },
+  {
+    "codigo": "T01",
+    "descripcion": "Plafón (cielo raso) de tablaroca/gypsum resistente a humedad, con pintura",
+    "unidad": "m²",
+    "categoria": "Cielos rasos",
+    "material": 12,
+    "mano_obra": 10
+  },
+  {
+    "codigo": "T02",
+    "descripcion": "Extractor de olores para baño, instalado",
+    "unidad": "pza",
+    "categoria": "Cielos rasos",
+    "material": 45,
+    "mano_obra": 20
+  },
+  {
+    "codigo": "E01",
+    "descripcion": "Punto de iluminación (cable, caja e interruptor)",
+    "unidad": "punto",
+    "categoria": "Electricidad",
+    "material": 14,
+    "mano_obra": 16
+  },
+  {
+    "codigo": "E02",
+    "descripcion": "Punto de tomacorriente doble",
+    "unidad": "punto",
+    "categoria": "Electricidad",
+    "material": 15,
+    "mano_obra": 16
+  },
+  {
+    "codigo": "E03",
+    "descripcion": "Luminaria LED tipo panel u ojo de buey",
+    "unidad": "pza",
+    "categoria": "Electricidad",
+    "material": 12,
+    "mano_obra": 5
+  },
+  {
+    "codigo": "E04",
+    "descripcion": "Punto eléctrico 220 V para cocina de inducción",
+    "unidad": "punto",
+    "categoria": "Electricidad",
+    "material": 35,
+    "mano_obra": 30
+  },
+  {
+    "codigo": "PI1",
+    "descripcion": "Pintura de muros (empaste y dos manos de pintura de látex)",
+    "unidad": "m²",
+    "categoria": "Pintura",
+    "material": 2.8,
+    "mano_obra": 3.2
+  },
+  {
+    "codigo": "C01",
+    "descripcion": "Mueble bajo de cocina en melamina con herrajes de cierre lento",
+    "unidad": "ml",
+    "categoria": "Cocina",
+    "material": 170,
+    "mano_obra": 40
+  },
+  {
+    "codigo": "C02",
+    "descripcion": "Mueble alto de cocina en melamina",
+    "unidad": "ml",
+    "categoria": "Cocina",
+    "material": 130,
+    "mano_obra": 30
+  },
+  {
+    "codigo": "C03",
+    "descripcion": "Mesón de granito (incluye instalación y corte para fregadero)",
+    "unidad": "ml",
+    "categoria": "Cocina",
+    "material": 120,
+    "mano_obra": 30
+  },
+  {
+    "codigo": "C04",
+    "descripcion": "Fregadero de acero inoxidable de un pozo",
+    "unidad": "pza",
+    "categoria": "Cocina",
+    "material": 80,
+    "mano_obra": 0
+  },
+  {
+    "codigo": "C05",
+    "descripcion": "Salpicadero (backsplash) de cerámica, suministro y colocación",
+    "unidad": "m²",
+    "categoria": "Cocina",
+    "material": 22,
+    "mano_obra": 12
+  },
+  {
+    "codigo": "C06",
+    "descripcion": "Instalación de cocina/encimera y campana extractora",
+    "unidad": "lote",
+    "categoria": "Cocina",
+    "material": 10,
+    "mano_obra": 35
+  }
+]

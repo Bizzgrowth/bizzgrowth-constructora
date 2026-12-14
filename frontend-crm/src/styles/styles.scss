@@ -1,0 +1,509 @@
+// Fuentes locales (sin CDN, en angular.json): Manrope para el texto, Archivo para los títulos.
+@use 'settings/colors' as *;
+@use 'settings/overrride' as *;
+@use 'settings/reset' as *;
+@use 'settings/spacings' as *;
+@use 'settings/triumph' as *;
+@use 'settings/typography' as *;
+@use 'settings/effects' as *;
+@use 'settings/buttons' as *;
+@use 'settings/icons' as *;
+@use 'settings/cards' as *;
+@use 'settings/sidebar' as *;
+@use 'settings/utils' as util;
+// Sistema visual del CRM (superficies, estados, radios, skeletons): una sola
+// fuente de verdad para lo que las pantallas usan como tokens.
+@use 'settings/crm' as *;
+// Tema de Material con el primario y la fuente del CRM (ver el archivo).
+@use 'settings/material';
+// «Inteligencia artificial» en el celular: tocables de 44 px, tablas como tarjetas (ver el archivo).
+@use 'settings/ia-celular';
+// El resto del panel en el celular: tocables de 44 px (ver el archivo).
+@use 'settings/celular';
+// Rejilla de campos y barra de acciones de los formularios (sin escalera; ver el archivo).
+@use 'settings/formularios';
+// Sin @import de Material Symbols: no se usa ni un solo `mat-icon` en el
+// panel —toda la iconografía es SVG propio— y ese @import bloqueaba el
+// primer render para descargar una fuente de iconos que nadie pinta.
+
+/* You can add global styles to this file, and also import other style files */
+
+// La app ocupa exactamente la ventana y el scroll vive dentro del contenido,
+// no en el documento: así no aparecen barras de scroll con la pantalla vacía.
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+html {
+  font-size: $base-font-size;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background-color: #faf7f2;
+  color: #1c1917;
+}
+
+// Títulos en Archivo (Constructora Horizonte).
+h1, h2, h3, h4,
+.mat-mdc-dialog-title,
+.h1-headline-large, .h1-headline-large-semi-bold,
+.h2-headline-medium, .h2-headline-medium-semi-bold,
+.h3-headline-small, .h3-headline-small-semi-bold {
+  font-family: var(--crm-fuente-titulos) !important;
+  letter-spacing: -0.01em;
+}
+h1, h2 { font-weight: 700; }
+
+// Botón principal en naranja de seguridad; el texto en 600 para que se lea.
+.mat-mdc-unelevated-button.mat-primary:not(:disabled),
+.mat-mdc-raised-button.mat-primary:not(:disabled) {
+  font-weight: 600;
+}
+
+.container {
+  max-width: util.px-to-rem(1200px);
+  margin: 0 auto;
+  position: relative;
+  padding: 0 util.px-to-rem(16px);
+  width: 100%;
+}
+
+img.avatar {
+  border-radius: 100%;
+  display: flex;
+  width: util.px-to-rem(32px);
+  height: util.px-to-rem(32px);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  object-fit: cover;
+}
+
+.initials-avatar {
+  width: util.px-to-rem(32px);
+  height: util.px-to-rem(32px);
+  border-radius: 50%;
+  background-color: $core-primary-primary50;
+  color: $textcolors-color-text-white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  @extend .body-large;
+}
+
+.highlight {
+  background-color: $core-primary-primary95;
+  color: $core-primary-primary50;
+  padding: 0 util.px-to-rem(4px);
+  border-radius: 4px;
+}
+
+.filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+.sources {
+  background-color: $core-primary-primary95;
+  color: $core-primary-primary50;
+  padding: 0 util.px-to-rem(4px);
+  border-radius: 4px;
+  margin-left: util.px-to-rem(4px);
+  @extend .label-medium;
+}
+
+.mat-sort-header {
+  .mat-sort-header-arrow {
+    opacity: 0.3;
+  }
+
+  &:hover {
+    .mat-sort-header-arrow {
+      opacity: 0.8;
+    }
+  }
+}
+
+.expanded {
+  .mat-mdc-card-header-text {
+    display: none;
+  }
+
+  .mat-mdc-card-header {
+    justify-content: space-between;
+  }
+}
+
+.alert-generated-view {
+  margin-bottom: util.px-to-rem(32px);
+
+  .mdc-banner__surface .mat-icon {
+    width: util.px-to-rem(48px);
+    text-align: center;
+  }
+}
+
+.mat-icon.icon-s {
+  width: util.px-to-rem(16px);
+  height: util.px-to-rem(16px);
+  font-size: util.px-to-rem(16px);
+}
+
+::ng-deep .mat-mdc-form-field-infix {
+  display: flex !important;
+  align-items: center;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+// El contenedor raíz de la app (`.principal-container`) se define solo en
+// app.component.scss. Aquí había una copia heredada de otra plantilla con
+// 16px de relleno lateral y `width: 100%`: corría toda la app 16px a la
+// derecha (franja blanca a la izquierda) y la desbordaba por la derecha.
+
+.cdk-overlay-container button:has(span:contains('Similar projects')) {
+  background-color: $core-primary-primary100 !important;
+}
+
+::ng-deep .btn-similar-projects,
+::ng-deep .btn-similar-projects:focus,
+::ng-deep .btn-similar-projects:hover,
+::ng-deep .btn-similar-projects:active {
+  background-color: $core-primary-primary100 !important;
+  box-shadow: none !important;
+}
+
+.mat-mdc-banner-label {
+  flex: 1;
+}
+
+.content-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.no-data-filters {
+  color: $core-neutral-variant-neutral-variant50;
+  padding: util.px-to-rem(5px) util.px-to-rem(15px);
+}
+.color-primary {
+  color: $core-primary-primary50;
+}
+
+app-sidebar-open-search {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+mat-divider.mat-divider {
+  border-top-color: #c7c7c9 !important;
+  border-right-color: #c7c7c9 !important;
+}
+
+*:focus-visible {
+  outline: none;
+}
+
+.custom-tooltip {
+  background-color: $core-neutral-neutral20;
+  color: $core-primary-primary100;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  max-width: 287px;
+  word-wrap: break-word;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  &.tooltip-no-wrap {
+    white-space: normal;
+    max-width: 287px;
+  }
+}
+
+mark.search-text-highlight {
+  background: rgba(245, 158, 11, 0.404);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0;
+  font-weight: 700;
+  outline: none;
+  transition:
+    background 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+mark.search-text-highlight--active {
+  background: rgba(245, 158, 11, 0.404);
+  animation: highlightPulse 2s ease forwards;
+}
+
+@keyframes highlightPulse {
+  0% {
+    background: rgba(245, 158, 11, 0.404);
+    box-shadow: 0 0 0 4px rgb(168, 162, 158);
+  }
+  60% {
+    background: rgba(245, 158, 11, 0.404);
+    box-shadow: 0 0 0 2px rgb(168, 162, 158);
+  }
+  100% {
+    background: rgba(245, 158, 11, 0.404);
+    box-shadow: none;
+  }
+}
+mark.search-highlight,
+mark.text-highlight {
+  background-color: rgba(245, 158, 11, 0.404);
+  color: inherit;
+  padding: 0;
+  font-weight: inherit;
+}
+.gap-4{
+ gap: util.px-to-rem(4px);
+}
+
+// Menú del avatar (cerrar sesión): el gris de fondo de la plataforma, no el
+// blanco de los demás menús (pedido del usuario).
+.menu-usuario-panel {
+  --mat-menu-container-color: var(--crm-fondo);
+
+  &.mat-mdc-menu-panel {
+    background-color: var(--crm-fondo);
+  }
+}
+
+.query-mode-menu {
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - #{util.px-to-rem(24px)});
+  padding: util.px-to-rem(12px) !important;
+  border-radius: util.px-to-rem(10px);
+  box-sizing: border-box;
+  background-color: $backgrounds-color-surface;
+  --mat-menu-container-color: #{$backgrounds-color-surface};
+  box-shadow: 0 util.px-to-rem(2px) util.px-to-rem(6px) rgba(0, 0, 0, 0.15),
+    0 util.px-to-rem(1px) util.px-to-rem(2px) rgba(0, 0, 0, 0.3);
+
+  &.mat-mdc-menu-panel {
+    background-color: $backgrounds-color-surface !important;
+  }
+
+  .mat-mdc-menu-content {
+    display: flex;
+    flex-direction: column;
+    gap: util.px-to-rem(8px);
+    padding: 0 !important;
+  }
+
+    .query-mode-menu-item {
+      display: flex;
+      width: max-content !important;
+      min-width: util.px-to-rem(160px) !important;
+    flex: 0 0 auto;
+    height: util.px-to-rem(40px) !important;
+    min-height: util.px-to-rem(40px);
+    padding: 0 util.px-to-rem(8px) !important;
+    gap: util.px-to-rem(8px);
+    border: 1px solid transparent;
+    border-radius: util.px-to-rem(10px);
+    background-color: $core-neutral-variant-neutral-variant99;
+    box-sizing: border-box;
+    white-space: nowrap;
+
+    .query-mode-menu-icon-container {
+      display: flex;
+      width: util.px-to-rem(20px);
+      height: util.px-to-rem(20px);
+      justify-content: center;
+      align-items: center;
+      gap: util.px-to-rem(10px);
+      flex-shrink: 0;
+      border-radius: util.px-to-rem(4px);
+      background-color: $core-secondary-secondary90;
+    }
+
+    .query-mode-menu-icon {
+      display: flex;
+      width: util.px-to-rem(16px);
+      height: util.px-to-rem(16px);
+      align-items: flex-start;
+      flex-shrink: 0;
+      font-size: util.px-to-rem(16px);
+      object-fit: contain;
+    }
+
+    .mat-mdc-menu-item-text,
+    > span:not(.query-mode-menu-icon-container) {
+      @extend .label-medium-semibold;
+      display: flex;
+      gap:  util.px-to-rem(8px);
+      flex: 0 0 auto;
+      width: max-content;
+      white-space: nowrap;
+      line-height: 1.25rem;
+    }
+
+    &.mat-mdc-menu-item:not([disabled]):hover,
+    &.mat-mdc-menu-item:focus-visible {
+      background-color: $core-tertiary-tertiary99;
+    }
+
+    &--curated {
+      border-color: $core-tertiary-tertiary90;
+      color: $core-tertiary-tertiary30;
+
+      .query-mode-menu-icon-container {
+        background-color: $core-tertiary-tertiary90;
+      }
+    }
+
+    &--default {
+      border-color: $core-secondary-secondary80;
+      color: $core-secondary-secondary30;
+    }
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════
+// Constructora Horizonte: carácter propio de los componentes.
+// Esquinas rectas (4–6px), tarjetas con borde fino y sin sombra difusa,
+// títulos en Archivo con peso, tablas densas tipo planilla de obra.
+// ════════════════════════════════════════════════════════════════════
+html {
+  // Formas de Material.
+  --mat-button-filled-container-shape: 4px;
+  --mat-button-outlined-container-shape: 4px;
+  --mat-button-text-container-shape: 4px;
+  --mat-button-protected-container-shape: 4px;
+  --mat-button-tonal-container-shape: 4px;
+  --mat-icon-button-container-shape: 4px;
+  --mat-fab-container-shape: 6px;
+  --mat-fab-small-container-shape: 4px;
+  --mat-form-field-outlined-container-shape: 4px;
+  --mat-form-field-filled-container-shape: 4px;
+  --mat-dialog-container-shape: 6px;
+  --mat-chip-container-shape-radius: 4px;
+  --mat-card-elevated-container-shape: 6px;
+  --mat-card-outlined-container-shape: 6px;
+  --mat-card-elevated-container-elevation: none;
+  --mat-card-outlined-outline-color: #e7e5e4;
+  --mat-menu-container-shape: 4px;
+  --mat-select-container-elevation-shadow: 0 6px 16px rgba(28, 25, 23, 0.12);
+  --mat-autocomplete-container-shape: 4px;
+  --mat-datepicker-calendar-container-shape: 6px;
+  --mat-datepicker-calendar-date-selected-state-background-color: #ea580c;
+  --mat-datepicker-calendar-date-today-outline-color: #ea580c;
+  --mat-snack-bar-container-shape: 4px;
+  --mat-snack-bar-container-color: #1c1917;
+  --mat-snack-bar-supporting-text-color: #fafaf9;
+  --mat-snack-bar-button-color: #fdba74;
+  --mat-button-toggle-shape: 4px;
+  --mat-tab-active-indicator-color: #ea580c;
+  --mat-tab-active-label-text-color: #1c1917;
+  --mat-tab-active-focus-indicator-color: #ea580c;
+  --mat-tab-active-hover-indicator-color: #c2410c;
+  --mat-tab-inactive-label-text-color: #78716c;
+  --mat-tab-label-text-weight: 600;
+  --mat-checkbox-selected-icon-color: #ea580c;
+  --mat-slide-toggle-selected-track-color: #ea580c;
+  --mat-slide-toggle-selected-handle-color: #ffffff;
+  --mat-table-header-headline-color: #78716c;
+  --mat-table-row-item-outline-color: #e7e5e4;
+  --mat-table-header-container-height: 2.25rem;
+  --mat-table-row-item-container-height: 2.75rem;
+  --mat-table-header-headline-size: 0.6875rem;
+  --mat-table-header-headline-weight: 700;
+  --mat-table-header-headline-tracking: 0.06em;
+  --mat-divider-color: #e7e5e4;
+}
+
+// Diálogos: esquina recta aunque la pantalla fije la suya.
+.mat-mdc-dialog-surface,
+.mdc-dialog__surface {
+  border-radius: 6px !important;
+}
+
+// Tarjetas: borde fino de obra, sin sombra difusa.
+.mat-mdc-card,
+.crm-tarjeta {
+  border: 1px solid #e7e5e4 !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+}
+
+// Títulos: Archivo con peso.
+.cabecera-pagina__titulo {
+  font-family: var(--crm-fuente-titulos) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+h2, h3,
+.crm-seccion__titulo,
+.seccion__titulo {
+  font-family: var(--crm-fuente-titulos);
+  font-weight: 700;
+}
+
+// Tablas densas tipo planilla de obra.
+table.mat-mdc-table,
+table.crm-tabla,
+.cdk-overlay-container table,
+app-root table {
+  border-collapse: collapse;
+
+  th, .mat-mdc-header-cell {
+    text-transform: uppercase;
+    font-size: 0.6875rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em;
+    color: #78716c !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+    border-bottom: 1px solid #d6d3d1 !important;
+  }
+  td, .mat-mdc-cell {
+    padding-top: 0.4375rem !important;
+    padding-bottom: 0.4375rem !important;
+    border-bottom: 1px solid #e7e5e4 !important;
+  }
+}
+
+// Foco visible en naranja (teclado).
+a:focus-visible,
+button:focus-visible,
+[role='tab']:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid #ea580c !important;
+  outline-offset: 2px;
+}
+
+// Colores guardados en los datos (etapas, profesionales) que venían en azul y
+// verde: se pintan con la paleta de obra.
+.rejilla__avatar,
+.lista__avatar,
+.avatar-mini,
+app-panel-cita .avatar {
+  background-color: #44403c !important;
+  color: #fff !important;
+}
+app-leads .etapa,
+.etapa[style*='--color-etapa'] {
+  --color-etapa: #a8a29e !important;
+}
+.dt-cabecera {
+  --dt-color: #ea580c !important;
+}
+app-chatwoot-pipeline .cp__punto,
+app-disparadores-etapa .de-color {
+  background-color: #a8a29e !important;
+}

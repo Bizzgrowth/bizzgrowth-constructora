@@ -1,0 +1,26 @@
+{
+  "nombre": "Constructora Horizonte S.A.C.",
+  "eslogan": "Remodelación de baños y cocinas",
+  "id_fiscal": "RUC 20601234571",
+  "telefono": "+593 2 600 1234",
+  "email": "presupuestos@horizonte-obras.com",
+  "direccion": "Av. Los Constructores 450, Of. 302",
+  "logo": "assets/logo.png",
+  "color": "#F97316",
+  "moneda": "USD",
+  "simbolo": "$",
+  "iva_pct": 15,
+  "codigo_pais": "593",
+  "vigencia_dias": 15,
+  "anticipo_pct": 50,
+  "condiciones_pago": "50 % de anticipo para compra de materiales e inicio de obra, 30 % al avance del 50 % y 20 % contra entrega.",
+  "plazo_texto": "El plazo de ejecución se confirma al aprobar el presupuesto, según disponibilidad de materiales.",
+  "exclusiones": [
+    "Trabajos no descritos en las partidas de este presupuesto.",
+    "Reparación de daños ocultos (tuberías, humedad o estructura) detectados durante la demolición; se cotizan aparte.",
+    "Permisos municipales o de la administración del edificio.",
+    "Suministros que el cliente decida aportar por su cuenta."
+  ],
+  "garantia": "Garantía de 12 meses en mano de obra de instalaciones y colocación.",
+  "mensaje_cliente": "Hola {cliente}, como quedamos en la visita, le comparto el presupuesto {folio} de {obra}. Total: {total} (IVA incluido). Cualquier duda me escribe por aquí. ¡Gracias por confiar en {empresa}!"
+}

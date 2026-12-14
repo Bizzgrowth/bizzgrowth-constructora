@@ -1,0 +1,85 @@
+<!-- `aria-hidden`: para un lector de pantalla esto no es información, solo un
+     intermedio visual. El saludo real está en el panel. -->
+<div
+  class="bienvenida"
+  [class.bienvenida--saliendo]="saliendo"
+  [class.bienvenida--despedida]="esDespedida"
+  aria-hidden="true"
+>
+  <!-- Trazo de monitor: cruza la pantalla de lado a lado por detrás de la
+       marca, como la línea de un monitor de signos vitales. Al entrar late; al
+       salir se rompe en seco y queda plana. -->
+  <svg class="linea-vital" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="none">
+    @if (esDespedida) {
+      <!-- Cierre: el trazo avanza, se interrumpe con un salto brusco y sigue
+           plano. La línea rota es lo que representa el fin de la sesión. -->
+      <path
+        class="linea-vital__trazo linea-vital__trazo--roto"
+        pathLength="1"
+        d="M0 60h380l12-16 14 32 16-40 12 24h24l8-11 10 11h56 M600 60h600"
+      />
+    } @else {
+      <!-- Entrada: dos complejos completos y la línea sigue viva hasta el
+           borde. El mismo perfil que el pulso del logotipo, estirado. -->
+      <path
+        class="linea-vital__trazo"
+        pathLength="1"
+        d="M0 60h300l14-18 16 36 18-46 14 28h26l10-13 12 13h60l14-18 16 36 18-46 14 28h26l10-13 12 13h560"
+      />
+    }
+  </svg>
+
+  <!-- Logo y textos caen **juntos**, como una sola pieza. Animando solo el
+       logo, el título entraba aparte deslizándose y no se leía como algo que
+       cae: se leía como dos animaciones distintas a la vez. -->
+  <div class="bienvenida__bloque">
+  <span class="bienvenida__marca">
+    <!-- Dos halos desfasados: sístole y diástole. Un solo pulso se leía como
+         un destello; dos, como un latido. -->
+    @if (!esDespedida) {
+      <i class="bienvenida__halo"></i>
+      <i class="bienvenida__halo bienvenida__halo--segundo"></i>
+    }
+
+    <svg
+      class="bienvenida__svg"
+      viewBox="0 0 48 48"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <!-- El arco de la «B» del logotipo: se recorre como si se escribiera. -->
+      <path class="trazo trazo--arco" pathLength="1" d="M15 8h9a16 16 0 0 1 0 32h-9" />
+
+      @if (esDespedida) {
+        <!-- Al salir el pulso se aplana: la línea de actividad se convierte en
+             una recta y se apaga. Es el gesto inverso al de entrar. -->
+        <path class="trazo trazo--pulso-plano" pathLength="1" d="M6 24h7l3.5-7 5 14 3.5-7h6" />
+        <path class="trazo trazo--recta" pathLength="1" d="M6 24h24" />
+      } @else {
+        <!-- La línea de pulso cruza después, de izquierda a derecha. -->
+        <path class="trazo trazo--pulso" pathLength="1" d="M6 24h7l3.5-7 5 14 3.5-7h6" />
+      }
+    </svg>
+  </span>
+
+  <p class="bienvenida__saludo">
+    @if (esDespedida) {
+      Hasta pronto
+    } @else if (nombre) {
+      Hola, {{ nombre }}
+    } @else {
+      Bienvenida
+    }
+  </p>
+  <p class="bienvenida__marca-texto">
+    @if (esDespedida) {
+      Sesión cerrada
+    } @else {
+      Bizzgrowth CRM
+    }
+  </p>
+  </div>
+</div>

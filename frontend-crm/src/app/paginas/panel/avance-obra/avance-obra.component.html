@@ -1,0 +1,114 @@
+@if (t(); as t) {
+  <div class="obra">
+    <header class="portada" [style.background-image]="portada() ? 'url(' + portada() + ')' : null">
+      <div class="portada__velo">
+        <p class="portada__familia">{{ t.obra.cliente }}</p>
+        <h1 class="portada__nombre">{{ t.obra.nombre }}</h1>
+        <p class="portada__datos">{{ t.obra.ubicacion }} · Entrega {{ fecha(t.obra.fecha_fin) }} · {{ quien(undefined) }}, maestro</p>
+        <p class="portada__avance">
+          {{ t.avanceGlobal | number: '1.0-0' }} %
+          <span>· {{ diferencia() === 0 ? 'va según el plan' : 'va ' + (diferencia() > 0 ? diferencia() : -diferencia()) + (diferencia() === 1 || diferencia() === -1 ? ' punto ' : ' puntos ') + (diferencia() > 0 ? 'adelantada' : 'atrasada') }}</span>
+        </p>
+        <p class="portada__plan">A esta fecha el plan pedía {{ t.avanceEsperadoGlobal | number: '1.0-0' }} %.</p>
+      </div>
+    </header>
+
+    <div class="cuerpo">
+      @if (hoy(); as p) {
+        <section class="bloque">
+          <div class="bloque__cabeza">
+            <h2>Hoy en obra</h2>
+            <span class="bloque__meta">{{ fechaLarga(p.fecha) }}, {{ hora(p.creado_en) }} · parte de {{ quien(p) }}</span>
+          </div>
+          <blockquote class="relato">«{{ relato(p) }}»</blockquote>
+          @if (p.fotos?.length) {
+            <div class="galeria">
+              @for (f of p.fotos; track f.archivo) {
+                <button type="button" class="galeria__foto" (click)="ampliada.set(foto(f))">
+                  <img [src]="foto(f)" alt="Foto del parte de hoy" loading="lazy" />
+                </button>
+              }
+            </div>
+          }
+          <dl class="datos-hoy">
+            <div><dt>Personal en obra</dt><dd>{{ personal(p) }}</dd></div>
+            <div><dt>Materiales usados</dt><dd>{{ usados(p) }}</dd></div>
+            <div><dt>Falta</dt><dd [class.falta]="p.datos?.materiales_faltantes?.length">{{ faltantes(p) }}</dd></div>
+          </dl>
+        </section>
+      }
+
+      @if (alertas().length) {
+        <section class="bloque">
+          <div class="bloque__cabeza"><h2>Alertas abiertas</h2></div>
+          @for (a of alertas(); track a.id) {
+            <article class="alerta">
+              @if (fotoDeParte(a.parte_id); as f) {
+                <button type="button" class="alerta__foto" (click)="ampliada.set(f)"><img [src]="f" alt="Foto relacionada" /></button>
+              }
+              <div>
+                <h3 class="alerta__titulo"><app-icono nombre="alerta" [tamanoIcono]="18" /> {{ a.titulo }}</h3>
+                <p class="alerta__detalle">{{ a.detalle }}</p>
+                <p class="alerta__meta">Lo reportó {{ quien(parteDe(a.parte_id)) }} · {{ fechaLarga(a.creado_en) }}, {{ hora(a.creado_en) }}</p>
+              </div>
+            </article>
+          }
+        </section>
+      }
+
+      <section class="bloque">
+        <div class="bloque__cabeza"><h2>Etapas</h2></div>
+        <ol class="pasos">
+          @for (e of t.etapas; track e.clave; let i = $index) {
+            <li class="paso" [class]="'paso paso--' + claseEstado(e)">
+              <span class="paso__numero">{{ i + 1 }}</span>
+              <div class="paso__texto">
+                <p class="paso__nombre">{{ e.nombre }}</p>
+                <p class="paso__fechas">{{ fecha(e.inicio_plan) }} – {{ fecha(e.fin_plan) }} · {{ e.avance | number: '1.0-0' }} %</p>
+                @if (e.estado === 'atrasada') {
+                  <p class="paso__motivo">{{ motivoAtraso(e) }}</p>
+                }
+              </div>
+              <span class="paso__estado">{{ estado(e) }}</span>
+              @if (fotoDeEtapa(e); as f) {
+                <button type="button" class="paso__foto" (click)="ampliada.set(f)"><img [src]="f" alt="Foto de la etapa" loading="lazy" /></button>
+              }
+            </li>
+          }
+        </ol>
+      </section>
+
+      <section class="bloque">
+        <div class="bloque__cabeza"><h2>Bitácora</h2><span class="bloque__meta">Los partes del maestro, el más reciente arriba</span></div>
+        <div class="muro">
+          @for (p of muro(); track p.id) {
+            <article class="parte">
+              @if (p.fotos?.length) {
+                <button type="button" class="parte__foto" (click)="ampliada.set(foto(p.fotos![0]!))"><img [src]="foto(p.fotos![0]!)" alt="Foto del parte" loading="lazy" /></button>
+              }
+              <div class="parte__texto">
+                <p class="parte__fecha">{{ fechaLarga(p.fecha) }}</p>
+                <p>{{ queSeHizo(p) }}</p>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+
+      <p class="enlaces">
+        <a [href]="config.cronogramaUrl" target="_blank" rel="noopener">Cronograma en OpenProject</a> ·
+        <a [href]="config.bitacoraUrl" target="_blank" rel="noopener">Bitácora completa</a>
+      </p>
+    </div>
+  </div>
+
+  @if (ampliada(); as f) {
+    <div class="visor" (click)="ampliada.set(null)" role="dialog" aria-label="Foto ampliada">
+      <img [src]="f" alt="Foto ampliada" />
+    </div>
+  }
+} @else if (fallo()) {
+  <p class="aviso">No se pudo leer la bitácora de obra. Revisa que esté encendida (puerto 3102).</p>
+} @else {
+  <p class="aviso">Cargando la obra…</p>
+}

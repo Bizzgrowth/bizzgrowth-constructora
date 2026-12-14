@@ -1,0 +1,16 @@
+# Claves: nunca subir .env
+.env
+.env.*
+# Datos locales que no se versionan (los partes, fotos y audios de la obra de muestra sí van)
+data/modelos/
+data/tmp/
+data/openproject.json
+data/openproject-tmp/
+data/*.db-shm
+data/*.db-wal
+*_sessions
+*tokens
+.wwebjs*
+*.log
+*qr.png
+node_modules

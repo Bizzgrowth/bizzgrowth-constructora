@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Marca «Constructora Horizonte» — tokens compartidos con el Cotizador.
+   Fuentes locales (OFL, @fontsource-variable): Archivo (títulos) y Manrope (texto).
+   ========================================================================== */
+@font-face {
+    font-family: 'Archivo Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    src: url('fuentes/archivo-latin-wdth-normal.woff2') format('woff2-variations');
+}
+@font-face {
+    font-family: 'Manrope Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url('fuentes/manrope-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+:root {
+    /* Grafito + naranja seguridad (mismos valores que horizonte.css del Cotizador) */
+    --hz-grafito: #1c2127;
+    --hz-grafito-2: #262d35;
+    --hz-pizarra: #3a4450;
+    --hz-naranja: #f97316;
+    --hz-naranja-osc: #c2410c;
+    --hz-fuente-titulo: 'Archivo Variable', 'Archivo', 'Segoe UI', sans-serif;
+    --hz-fuente-texto: 'Manrope Variable', 'Manrope', 'Segoe UI', sans-serif;
+
+    /* Base neutra (zinc) */
+    --fondo: #fafafa;
+    --papel: #ffffff;
+    --borde: #e4e4e7;
+    --borde-fuerte: #d4d4d8;
+    --suave: #f4f4f5;
+    --texto: #18181b;
+    --texto-2: #52525b;
+    --secundario: #71717a;
+    --terciario: #a1a1aa;
+
+    /* Estados, usados con moderación */
+    --verde: #15803d;
+    --rojo: #b91c1c;
+    --ambar: #b45309;
+}

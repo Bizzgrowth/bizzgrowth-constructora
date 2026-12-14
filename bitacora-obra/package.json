@@ -1,0 +1,47 @@
+{
+  "name": "gestor-avances-obra",
+  "version": "1.0.0",
+  "description": "Bitácora de obra por WhatsApp: partes diarios por voz y fotos, tablero de avance, alertas y resumen semanal. Basado en el starter base-js-baileys-json de BuilderBot (MIT).",
+  "main": "src/app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node --no-warnings ./src/app.js",
+    "dev": "nodemon --signal SIGKILL ./src/app.js",
+    "seed": "node --no-warnings ./src/seed.js --force",
+    "test:flujo": "node --no-warnings ./scripts/prueba-flujo.js",
+    "whisper:descargar": "node --no-warnings -e \"import('./src/transcribir.js').then(m=>m.precargarWhisper()).then(()=>console.log('Modelo Whisper listo en data/modelos'))\"",
+    "openproject": "node --no-warnings ./scripts/openproject/instalar.js",
+    "arrancar": "node --no-warnings ./scripts/openproject/instalar.js && node --no-warnings ./src/app.js"
+  },
+  "keywords": [
+    "builderbot",
+    "whatsapp",
+    "construccion",
+    "bitacora",
+    "deepseek"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
+    "@tabler/core": "^1.8.2",
+    "express": "^5.1.0"
+  },
+  "optionalDependencies": {
+    "@builderbot/bot": "^1.6.0",
+    "@builderbot/database-json": "^1.6.0",
+    "@builderbot/provider-baileys": "^1.6.0",
+    "@huggingface/transformers": "^4.3.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  },
+  "license": "MIT",
+  "overrides": {
+    "sharp": "^0.35.6"
+  }
+}

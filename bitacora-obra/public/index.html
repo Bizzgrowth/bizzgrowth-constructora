@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Horizonte · Gestor de obra</title>
+    <link rel="icon" href="/marca/horizonte-logo.svg" type="image/svg+xml" />
+    <link rel="preload" href="/marca/fuentes/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/marca/fuentes/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/marca/marca.css" />
+    <link rel="stylesheet" href="/estilos.css" />
+    <!--DATOS_INICIALES-->
+</head>
+<body data-vista="copiloto">
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<div class="app" id="app">
+    <!-- ===================== Barra lateral ===================== -->
+    <nav class="lateral" aria-label="Navegación principal">
+        <a class="marca" href="#copiloto">
+            <img src="/marca/horizonte-logo.svg" alt="" width="30" height="30" />
+            <span><b>Horizonte</b><small>Gestor de obra</small></span>
+        </a>
+
+        <label class="lat-etiqueta" for="selObra">Obra</label>
+        <div class="selector-obra">
+            <select id="selObra"></select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+        </div>
+
+        <ul class="menu">
+            <li><a href="#copiloto" data-vista="copiloto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Copiloto</a></li>
+            <li><a href="#automatizaciones" data-vista="automatizaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Automatizaciones</a></li>
+            <li><a href="#whatsapp" data-vista="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.4z"/></svg>WhatsApp<span class="estado-wa" id="dotWA"></span></a></li>
+            <li><a href="#informe" data-vista="informe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 14.5h6M9 18h3.5"/></svg>Informe semanal<span class="cuenta" id="nInforme"></span></a></li>
+        </ul>
+
+        <a class="lat-op" id="lnkOP" href="#" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7M4 12h11M4 18h6"/><path d="M14 4h6v6M20 4l-7 7"/></svg>
+            <span>Abrir obra en OpenProject<small>Gantt, etapas y partes</small></span>
+        </a>
+
+        <div class="lat-pie">
+            <ul class="indicadores" id="indicadores"></ul>
+            <button class="lat-boton" id="btnReiniciar" type="button">Volver a los datos iniciales</button>
+        </div>
+    </nav>
+
+    <!-- ===================== Contenido ===================== -->
+    <main class="principal" id="principal" tabindex="-1">
+        <header class="cabecera">
+            <button class="menu-movil" id="btnMenu" type="button" aria-label="Abrir menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+            <div class="cab-titulos">
+                <span class="cab-obra" id="cabObra">Obra</span>
+                <h1 id="cabVista">Copiloto</h1>
+            </div>
+            <a class="boton boton-sec cab-op" id="lnkGantt" href="#" target="_blank" rel="noopener" hidden>Ver Gantt en OpenProject</a>
+        </header>
+
+        <!-- COPILOTO -->
+        <section class="vista" id="v-copiloto">
+            <dl class="resumen-obra" id="resumenObra"></dl>
+            <section class="copiloto" aria-label="Conversación con el copiloto">
+                <div class="cop-cuerpo" id="copCuerpo" aria-live="polite"></div>
+                <div class="cop-pie">
+                    <div id="copConfirmar" class="confirmar" hidden>
+                        <div id="copPendiente"></div>
+                        <div class="confirmar-acciones">
+                            <button class="boton boton-primario" id="copSi" type="button">Sí, aplicar el cambio</button>
+                            <button class="boton boton-sec" id="copNo" type="button">Cancelar</button>
+                        </div>
+                    </div>
+                    <div class="sugerencias" id="copSugerencias" aria-label="Preguntas sugeridas"></div>
+                    <form id="copForm" class="cop-form">
+                        <label class="sr" for="copTexto">Pregunta para el copiloto</label>
+                        <input id="copTexto" class="campo" placeholder="Pregunte por la obra o pida un cambio" autocomplete="off" />
+                        <button class="boton boton-primario" type="submit">Preguntar</button>
+                    </form>
+                </div>
+            </section>
+        </section>
+
+        <!-- AUTOMATIZACIONES -->
+        <section class="vista" id="v-automatizaciones" hidden>
+            <p class="intro">Tareas que el sistema hace solo por WhatsApp. También puede cambiarlas desde el copiloto, por ejemplo: «recuérdale al residente a las 18:30».</p>
+            <div id="autos" class="autos"><div class="vacio">Cargando automatizaciones…</div></div>
+        </section>
+
+        <!-- WHATSAPP -->
+        <section class="vista" id="v-whatsapp" hidden>
+            <div class="wa-vista">
+                <div class="wa-slot" id="waSlot"></div>
+                <div class="wa-info">
+                    <section class="bloque" id="waConexion"></section>
+                    <section class="bloque">
+                        <h2>Quién escribe en cada chat</h2>
+                        <dl class="roles-info">
+                            <dt>Maestro de obra</dt><dd>Manda fotos, notas de voz o un texto al final del día. El asistente arma el parte y lo sube a la obra.</dd>
+                            <dt>Dueño</dt><dd>Recibe las alertas al instante, pregunta por sus obras y aprueba el informe con «ENVIAR».</dd>
+                            <dt>Cliente</dt><dd>Recibe el informe semanal con el avance y tres fotos.</dd>
+                        </dl>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFORME -->
+        <section class="vista" id="v-informe" hidden>
+            <p class="intro">El asistente redacta el informe con el avance y tres fotos de la semana. Revíselo, ajuste lo que haga falta y envíelo al cliente por WhatsApp.</p>
+            <div id="informe"></div>
+        </section>
+    </main>
+
+    <!-- ===================== Celular con WhatsApp ===================== -->
+    <aside class="riel" id="riel" aria-label="Simulador de WhatsApp">
+        <div class="chats" role="tablist" aria-label="Chat">
+            <button data-chat="maestro" class="activo" role="tab" type="button">Maestro de obra</button>
+            <button data-chat="dueno" role="tab" type="button">Dueño<i class="punto" id="dotDueno" hidden></i></button>
+            <button data-chat="cliente" role="tab" type="button">Cliente<i class="punto" id="dotCliente" hidden></i></button>
+        </div>
+        <div class="iphone">
+            <span class="btn-lat accion" aria-hidden="true"></span>
+            <span class="btn-lat vol-mas" aria-hidden="true"></span>
+            <span class="btn-lat vol-menos" aria-hidden="true"></span>
+            <span class="btn-lat encendido" aria-hidden="true"></span>
+            <div class="pantalla">
+                <div class="isla" aria-hidden="true"></div>
+                <div class="barra-estado" aria-hidden="true">
+                    <span id="celHora">9:41</span>
+                    <span class="be-iconos">
+                        <svg viewBox="0 0 18 12" class="senal"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+                        <svg viewBox="0 0 16 12" class="wifi"><path d="M8 11.5l2.2-2.6a3.4 3.4 0 0 0-4.4 0z"/><path d="M3.9 7.1a6.3 6.3 0 0 1 8.2 0l1.4-1.7a8.6 8.6 0 0 0-11 0z"/><path d="M1 3.6a10.8 10.8 0 0 1 14 0L16 2.3a12.6 12.6 0 0 0-16 0z" opacity=".95"/></svg>
+                        <svg viewBox="0 0 27 13" class="bateria"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.2" y="2.2" width="16" height="8.6" rx="2"/><path d="M25 4.5v4a2.2 2.2 0 0 0 0-4z" opacity=".45"/></svg>
+                    </span>
+                </div>
+                <div class="wa-cab">
+                    <svg class="wa-atras" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
+                    <div class="wa-avatar"><img src="/marca/horizonte-logo.svg" alt="" /></div>
+                    <div class="wa-quien"><b id="waNombre">Horizonte · Bitácora</b><small id="waEstado">en línea</small></div>
+                    <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>
+                    <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+                </div>
+                <div class="wa-cuerpo" id="waCuerpo"></div>
+                <div class="wa-entrada">
+                    <div class="wa-caja">
+                        <label class="wa-adj" title="Adjuntar fotos">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6.5l-8 8a2 2 0 0 0 2.8 2.8l8.2-8.2a4 4 0 0 0-5.7-5.7L5.6 11.6a6 6 0 0 0 8.5 8.5l6.4-6.4"/></svg>
+                            <input type="file" id="inFotos" accept="image/*" multiple class="sr" aria-label="Adjuntar fotos" />
+                        </label>
+                        <input id="inTexto" placeholder="Mensaje" autocomplete="off" aria-label="Mensaje de WhatsApp" />
+                        <span class="wa-cam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5h6l1.5 2H20a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1h3.5z"/><circle cx="12" cy="13" r="3.6" fill="#fff"/></svg></span>
+                    </div>
+                    <button id="btnMic" class="wa-mic" type="button" aria-label="Grabar nota de voz" title="Grabar nota de voz: toque para empezar y otra vez para enviar"><svg viewBox="0 0 24 24"><path d="M12 14.5a3 3 0 0 0 3-3V5.5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3a5.3 5.3 0 0 1-10.6 0H5a7 7 0 0 0 6 6.9V21h2v-2.6a7 7 0 0 0 6-6.9z"/></svg></button>
+                </div>
+                <div class="indicador-inicio" aria-hidden="true"></div>
+            </div>
+        </div>
+        <div class="atajos" id="atajos" aria-label="Acciones rápidas del simulador"></div>
+    </aside>
+</div>
+
+<div id="visor" class="visor" hidden role="dialog" aria-modal="true" aria-label="Foto">
+    <button class="visor-cerrar" id="visorCerrar" type="button" aria-label="Cerrar">Cerrar</button>
+    <button class="visor-nav ant" id="visorAnt" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <figure><img id="visorImg" alt="" /><figcaption id="visorPie"></figcaption></figure>
+    <button class="visor-nav sig" id="visorSig" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
